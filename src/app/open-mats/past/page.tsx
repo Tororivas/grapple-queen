@@ -114,6 +114,7 @@ export default function PastEventsPage() {
                         key={event.id}
                         event={event}
                         venue={venues[event.venueRef]}
+                        isPastEvent={true}
                       />
                     ))}
                   </div>

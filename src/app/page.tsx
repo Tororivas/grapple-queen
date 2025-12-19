@@ -183,7 +183,16 @@ export default function HomePage() {
                           </p>
                         )}
                       </div>
-                      
+
+                      {/* View Details Button */}
+                      <div className="flex-shrink-0">
+                        <Link
+                          href={`/open-mats/detail?id=${event.id}`}
+                          className="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700 transition-colors"
+                        >
+                          View Details
+                        </Link>
+                      </div>
                       
                     </div>
                   </div>

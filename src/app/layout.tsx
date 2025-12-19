@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { AuthProvider } from '@/components/AuthProvider'
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description: 'Empowering women through safe, women-only Brazilian Jiu-Jitsu and grappling open mats. Find upcoming events, RSVP, and connect with our community.',
   keywords: 'BJJ, Brazilian Jiu-Jitsu, women-only, grappling, open mat, martial arts, women in BJJ',
   authors: [{ name: 'Grapple Queens' }],
+  metadataBase: new URL('https://grapple-queens.web.app'),
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
@@ -30,8 +31,12 @@ export const metadata: Metadata = {
     description: 'Women-only BJJ & grappling open mats',
     images: ['/logo.png'],
   },
-  viewport: 'width=device-width, initial-scale=1',
-  themeColor: '#c026d3',
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#af2a5b',
 }
 
 export default function RootLayout({

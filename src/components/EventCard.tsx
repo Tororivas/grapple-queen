@@ -9,9 +9,10 @@ interface EventCardProps {
   venue?: Venue;
   showRsvpCount?: boolean;
   rsvpCount?: number;
+  isPastEvent?: boolean;
 }
 
-export function EventCard({ event, venue, showRsvpCount = false, rsvpCount = 0 }: EventCardProps) {
+export function EventCard({ event, venue, showRsvpCount = false, rsvpCount = 0, isPastEvent = false }: EventCardProps) {
   const formattedDate = format(event.startAt, 'EEEE, MMMM d, yyyy');
   const formattedTime = `${format(event.startAt, 'h:mm a')} - ${format(event.endAt, 'h:mm a')}`;
   
@@ -39,7 +40,7 @@ export function EventCard({ event, venue, showRsvpCount = false, rsvpCount = 0 }
         {/* Title */}
         <h3 className="text-2xl font-bold text-gray-900 mb-2">
           <Link 
-            href={`/open-mats/${event.id}`}
+            href={`/open-mats/detail?id=${event.id}`}
             className="hover:text-primary-700 transition-colors"
           >
             {event.title}
@@ -99,15 +100,17 @@ export function EventCard({ event, venue, showRsvpCount = false, rsvpCount = 0 }
           </div>
         )}
         
-        {/* CTA */}
-        <div className="flex gap-3 mt-4">
-          <Link
-            href={`/open-mats/${event.id}`}
-            className="flex-1 bg-primary-600 text-white text-center px-4 py-3 rounded-md font-semibold hover:bg-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2"
-          >
-            View Details & RSVP
-          </Link>
-        </div>
+        {/* CTA - Only show for upcoming events */}
+        {!isPastEvent && (
+          <div className="flex gap-3 mt-4">
+            <Link
+              href={`/open-mats/detail?id=${event.id}`}
+              className="flex-1 bg-primary-600 text-white text-center px-4 py-3 rounded-md font-semibold hover:bg-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2"
+            >
+              View Details & RSVP
+            </Link>
+          </div>
+        )}
       </div>
     </article>
   );
