@@ -19,6 +19,7 @@ export interface Event {
   hostOrgRef?: string; // Reference to organizer document ID
   isWomenOnly: boolean;
   waiverRefs: string[]; // Array of waiver document IDs
+  waiverUrl?: string; // Direct URL to event-specific waiver
   rsvpOpen: boolean;
   capacity?: number;
   imageUrl?: string;
@@ -139,6 +140,7 @@ export interface EventFormData {
   imageUrl?: string;
   tags: string[];
   waiverRefs: string[];
+  waiverUrl?: string;
 }
 
 // ===== API TYPES =====

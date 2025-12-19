@@ -20,6 +20,7 @@ interface EventFormData {
   hostOrgRef: string;
   isWomenOnly: boolean;
   waiverRefs: string[];
+  waiverUrl: string;
   rsvpOpen: boolean;
   capacity: string;
   imageUrl: string;
@@ -50,6 +51,7 @@ function EditEventForm() {
     hostOrgRef: '',
     isWomenOnly: true,
     waiverRefs: [],
+    waiverUrl: '',
     rsvpOpen: true,
     capacity: '',
     imageUrl: '',
@@ -116,6 +118,7 @@ function EditEventForm() {
         hostOrgRef: event.hostOrgRef || '',
         isWomenOnly: event.isWomenOnly,
         waiverRefs: event.waiverRefs || [],
+        waiverUrl: event.waiverUrl || '',
         rsvpOpen: event.rsvpOpen,
         capacity: event.capacity ? String(event.capacity) : '',
         imageUrl: event.imageUrl || '',
@@ -190,6 +193,7 @@ function EditEventForm() {
         hostOrgRef: formData.hostOrgRef || null,
         isWomenOnly: formData.isWomenOnly,
         waiverRefs: formData.waiverRefs,
+        waiverUrl: formData.waiverUrl || null,
         rsvpOpen: formData.rsvpOpen,
         capacity: formData.capacity ? parseInt(formData.capacity) : null,
         imageUrl: formData.imageUrl || null,
@@ -426,6 +430,23 @@ function EditEventForm() {
               </div>
             </div>
           )}
+
+          {/* Event-Specific Waiver URL */}
+          <div>
+            <label className="block text-sm font-medium text-gray-900 mb-1">
+              Event-Specific Waiver URL (optional)
+            </label>
+            <input
+              type="text"
+              value={formData.waiverUrl}
+              onChange={(e) => setFormData({ ...formData, waiverUrl: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 text-gray-900"
+              placeholder="https://example.com/waiver or Google Forms link"
+            />
+            <p className="mt-1 text-xs text-gray-500">
+              Use this for event-specific waivers, Google Forms, or external waiver links
+            </p>
+          </div>
 
           {/* Checkboxes */}
           <div className="space-y-3">

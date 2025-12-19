@@ -107,7 +107,7 @@ export function EventCard({ event, venue, showRsvpCount = false, rsvpCount = 0, 
               href={`/open-mats/detail?id=${event.id}`}
               className="flex-1 bg-primary-600 text-white text-center px-4 py-3 rounded-md font-semibold hover:bg-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2"
             >
-              View Details & RSVP
+              {event.rsvpOpen ? 'View Details & RSVP' : 'View Details'}
             </Link>
           </div>
         )}

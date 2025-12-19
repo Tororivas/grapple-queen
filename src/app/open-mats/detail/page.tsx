@@ -119,8 +119,11 @@ function EventDetailContent() {
       return;
     }
 
+    // Calculate total required waivers
+    const totalWaivers = waivers.length + (event.waiverUrl ? 1 : 0);
+    
     // Validate waivers
-    if (waivers.length > 0 && formData.acceptedWaivers.length !== waivers.length) {
+    if (totalWaivers > 0 && formData.acceptedWaivers.length !== totalWaivers) {
       alert('Please accept all waivers to RSVP');
       return;
     }
@@ -271,6 +274,44 @@ function EventDetailContent() {
               </div>
             )}
 
+            {/* Waiver Information */}
+            {(event.waiverUrl || waivers.length > 0) && (
+              <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 className="text-sm font-semibold text-gray-900 mb-2">📋 Waiver Required</h3>
+                {event.waiverUrl && (
+                  <div className="mb-2">
+                    <a
+                      href={event.waiverUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-primary-600 hover:text-primary-700 underline"
+                    >
+                      View Event Waiver →
+                    </a>
+                  </div>
+                )}
+                {waivers.length > 0 && (
+                  <div className="space-y-1">
+                    {waivers.map((waiver) => (
+                      <div key={waiver.id}>
+                        <a
+                          href={waiver.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-primary-600 hover:text-primary-700 underline"
+                        >
+                          {waiver.title} →
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="text-xs text-gray-600 mt-2">
+                  You'll need to accept the waiver prior to event.
+                </p>
+              </div>
+            )}
+
             {/* RSVP Section */}
             {!isPastEvent && event.rsvpOpen && (
               <div className="border-t border-gray-200 pt-6">
@@ -344,9 +385,39 @@ function EventDetailContent() {
                     </div>
 
                     {/* Waivers */}
-                    {waivers.length > 0 && (
+                    {(waivers.length > 0 || event.waiverUrl) && (
                       <div className="space-y-3">
                         <p className="text-sm font-medium text-gray-900">Required Waivers *</p>
+                        
+                        {/* Event-specific waiver URL */}
+                        {event.waiverUrl && (
+                          <div className="border border-gray-200 rounded-lg p-4">
+                            <div className="flex items-start gap-3">
+                              <input
+                                type="checkbox"
+                                id="waiver-url"
+                                checked={formData.acceptedWaivers.includes('event-waiver-url')}
+                                onChange={() => toggleWaiver('event-waiver-url')}
+                                className="mt-1"
+                              />
+                              <div className="flex-1">
+                                <label htmlFor="waiver-url" className="text-sm font-medium text-gray-900 cursor-pointer">
+                                  Event Waiver
+                                </label>
+                                <a
+                                  href={event.waiverUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-sm text-primary-600 hover:text-primary-700 ml-2"
+                                >
+                                  View Waiver →
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* System waivers */}
                         {waivers.map((waiver) => (
                           <div key={waiver.id} className="border border-gray-200 rounded-lg p-4">
                             <div className="flex items-start gap-3">
